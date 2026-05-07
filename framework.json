@@ -1,0 +1,22 @@
+{
+  "name": "harfbuzz",
+  "version": "14.2.0",
+  "type": "custom",
+  "description": "HarfBuzz — an OpenType text shaping engine.",
+  "dependencies": ["freetype"],
+  "publish": {
+    "headers": {
+      "include_dirs": ["src"],
+      "patterns": ["hb*.h"]
+    },
+    "binaries": {
+      "glob": ["libharfbuzz*.*", "harfbuzz*.*"],
+      "include_static": true,
+      "include_pdb": false
+    },
+    "extras": [
+      { "from": "${source}/COPYING", "to": "." }
+    ],
+    "cmake_config": "auto"
+  }
+}
